@@ -840,9 +840,9 @@ footer .fine {
 .home .focus-guide .intro { margin-bottom: 3svh; }
 .home .focus-guide .frame img { max-height: 40svh; }
 .home .focus-guide .frame { padding: min(3vw, 4svh); }
-.home #journal h2 { margin-top: 1.5svh; }
+.home #journal h2 { margin-top: 0; }
 .home #journal p { margin: 1.5svh auto 3svh; }
-.home #journal .portrait { max-width: 46svh; justify-self: center; }
+.home #journal .portrait { max-width: 44svh; justify-self: center; }
 .home #journal .guides { row-gap: 1.6svh; }
 .home #journal .guides a { min-height: 14svh; padding-block: 12px; }
 .home .split img.editorial { max-height: 38svh; }

@@ -56,7 +56,7 @@ try {
           sections => sections.filter(s => s.offsetHeight > innerHeight + 1).map(s => s.id || s.className),
         );
         assert.deepEqual(oversized, [], "Homepage sections at " + width);
-        assert.equal(await page.locator("#journal .tag").getAttribute("href"), "/journal/");
+        assert.equal(await page.locator("#journal .journal-link").getAttribute("href"), "/journal/");
         await shot("cover");
         await page.evaluate(() =>
           Promise.all(

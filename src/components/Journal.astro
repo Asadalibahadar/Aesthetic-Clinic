@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import Arrow from "@lucide/astro/icons/arrow-right";
 import Notebook from "@lucide/astro/icons/notebook-pen";
 import Camera from "@lucide/astro/icons/camera";
 import Pencil from "@lucide/astro/icons/pencil-ruler";
@@ -19,7 +20,6 @@ const guides = [
 ---
 
 <section class="wrap" id="journal" aria-labelledby="journal-title">
-  <a class="tag" href="/journal/">Read the journal ↗</a>
   <h2 id="journal-title">The <em>journal</em></h2>
   <p>Explore hair restoration through clinical photos, personal observations and questions for your first visit.</p>
   <div class="guides">
@@ -34,6 +34,9 @@ const guides = [
       </a>
     ))}
   </div>
+  <a class="btn journal-link" href="/journal/">
+    Read the journal <Arrow size={19} aria-hidden="true" />
+  </a>
 </section>
 
 <style>
@@ -43,17 +46,20 @@ const guides = [
     padding-inline: 5vw;
     padding-block: 3svh;
   }
-  .tag {
-    display: inline-block;
-    border-radius: 30px;
-    border: 1px solid #79583e55;
-    background: #ebe0d3;
-    padding: 8px 20px;
-    font-size: 14px;
-    font-weight: 600;
+  .journal-link {
+    margin-top: 2svh;
+    min-height: 48px;
+    border-radius: 32px;
+    padding: 0 24px;
+    gap: 16px;
   }
-  em, .tag { color: var(--gold); }
-  h2 { margin-top: 18px; }
+  strong {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .guides a:is(:hover, :focus-visible) strong { color: var(--gold); }
+  em { color: var(--gold); }
   p { margin: 16px auto clamp(36px, 4vw, 76px); max-width: 51ch; text-wrap: balance; }
   .guides {
     display: grid;
