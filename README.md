@@ -1,6 +1,6 @@
 # GENOME Aesthetic Clinic
 
-Six-page website for GENOME Center for Aesthetics & Hair Restoration. Visitors can explore treatments, view clinical photos and prepare a WhatsApp consultation request for review before sending.
+Seven-page website for GENOME Center for Aesthetics & Hair Restoration. Visitors can explore treatments, view clinical photos and prepare a WhatsApp consultation request for review before sending.
 
 Built with Astro, TypeScript, Tailwind CSS, GSAP and Lucide.
 

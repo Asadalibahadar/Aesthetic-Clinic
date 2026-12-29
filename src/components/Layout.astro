@@ -49,6 +49,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
           .map((k) => (
             <a href={"/" + k + "/"}>{pages[k][0]}</a>
           ))}
+        <a href="/journal/">Journal</a>
       </nav>
       <div class="flex items-center gap-6">
         <a class="btn outline-btn" href="/contact/">
@@ -72,6 +73,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
         {links.map((k) => (
           <a href={"/" + k + "/"}>{pages[k][0]}</a>
         ))}
+        <a href="/journal/">Journal</a>
       </nav>
     </dialog>
     <main id="main">
@@ -106,6 +108,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
           {links.map((k) => (
             <a href={"/" + k + "/"}>{pages[k][0]}</a>
           ))}
+          <a href="/journal/">Journal</a>
         </nav>
       </div>
       <div class="fine">

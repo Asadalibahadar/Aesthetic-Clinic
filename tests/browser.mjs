@@ -8,7 +8,8 @@ try {
       /<loc>(.*?)<\/loc>/g,
     ),
   ].map((m) => new URL(m[1]).pathname);
-  assert.equal(paths.length, 6);
+  assert.equal(paths.length, 7);
+  assert(paths.includes("/journal/"));
   for (const [width, height] of [
     [320, 640],
     [1440, 900],
@@ -51,6 +52,11 @@ try {
         );
       }
       if (path === "/") {
+        const oversized = await page.locator("main > section").evaluateAll(
+          sections => sections.filter(s => s.offsetHeight > innerHeight + 1).map(s => s.id || s.className),
+        );
+        assert.deepEqual(oversized, [], "Homepage sections at " + width);
+        assert.equal(await page.locator("#journal .tag").getAttribute("href"), "/journal/");
         await shot("cover");
         await page.evaluate(() =>
           Promise.all(

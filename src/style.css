@@ -169,7 +169,7 @@ body:has(dialog[open]) {
 }
 .cover {
   height: 100svh;
-  min-height: 680px;
+  min-height: 580px;
   max-height: 1080px;
   position: relative;
   isolation: isolate;
@@ -465,7 +465,7 @@ small {
     gap: 32px;
   }
   .cover {
-    min-height: 640px;
+    min-height: 560px;
     align-items: end;
     padding-bottom: 155px;
   }
@@ -812,4 +812,108 @@ small {
 }
 footer .fine {
   padding-right: 64px;
+}
+
+/* Keep homepage sections in view without clipping expanded content. */
+.home main > .wrap {
+  padding-block: clamp(20px, 5svh, 80px);
+}
+.home .wrap h2 {
+  font-size: clamp(36px, min(5.2vw, 7.5svh), 86px);
+}
+.home .founder .portraits {
+  max-width: min(540px, 68svh);
+  justify-self: center;
+}
+.home .clinical .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 26px);
+  padding-block: 1.8svh;
+  max-width: 112svh;
+  margin-inline: auto;
+}
+.home .clinical p { margin: 14px 0 0; }
+.home .clinical .label { margin-bottom: 12px; }
+.home .clinical img { max-height: 46svh; object-fit: contain; }
+.home .clinical figcaption { margin-top: 8px; }
+.home .assessment .guide { padding-block: 4svh; }
+.home .focus-guide .intro { margin-bottom: 3svh; }
+.home .focus-guide .frame img { max-height: 40svh; }
+.home .focus-guide .frame { padding: min(3vw, 4svh); }
+.home #journal h2 { margin-top: 1.5svh; }
+.home #journal p { margin: 1.5svh auto 3svh; }
+.home #journal .portrait { max-width: 46svh; justify-self: center; }
+.home #journal .guides { row-gap: 1.6svh; }
+.home #journal .guides a { min-height: 14svh; padding-block: 12px; }
+.home .split img.editorial { max-height: 38svh; }
+@media (max-width: 920px) {
+  .home #journal .portrait { width: 21svh; margin-bottom: 8px; }
+  .home #journal .guides a { min-height: 10svh; }
+}
+@media (max-width: 840px) {
+  .home main > .wrap { padding-block: 3svh; }
+  .home .wrap p { font-size: 15px; line-height: 1.5; margin: 12px 0; }
+  .home .founder { gap: 2svh; }
+  .home .founder .portraits { max-width: 28svh; }
+  .home .founder .label { margin-bottom: 8px; }
+  .home .clinical figcaption { font-size: 13px; }
+  .home .assessment figure { aspect-ratio: auto; height: 26svh; }
+  .home .assessment figcaption { padding: 16px; }
+  .home .assessment strong { font-size: 30px; }
+  .home .assessment .guide { padding-block: 2.5svh; }
+  .home .assessment h2 { margin-top: 8px; }
+  .home .assessment ul { gap: 8px; margin: 12px 0 4px; }
+  .home .split img.editorial { max-height: 24svh; margin-top: 14px; }
+}
+@media (max-width: 700px) {
+  .home .focus-guide .explorer, .home .focus-guide .preview:not([hidden]) { gap: 2svh; }
+  .home .focus-guide .frame { padding: 10px; }
+  .home .focus-guide .print { padding: 10px; gap: 8px; }
+  .home .focus-guide .frame img { height: 20svh; }
+  .home .focus-guide .choices > :is(a, button) { min-height: 48px; padding-block: 6px; }
+  .home .focus-guide h3 { font-size: 30px; }
+  .home .focus-guide .intro span { display: none; }
+  .home #journal .guides { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home #journal .guides a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 5px;
+    border-radius: 22px;
+    text-align: center;
+  }
+  .home #journal strong { margin: 0; font-size: 14px; }
+  .home #journal .summary { display: none; }
+  .home #journal .symbol { width: 36px; box-shadow: none; }
+  .home #journal .symbol svg { width: 20px; }
+}
+@media (max-height: 740px) {
+  .home .wrap p { line-height: 1.45; margin-block: 10px; }
+  .home .assessment .guide { padding-block: 16px; }
+  .home .assessment ul { margin-block: 8px; gap: 6px; }
+  .home .assessment figure { max-height: 100%; }
+  .home #journal .guides a { min-height: 0; }
+  .home #journal .guides { row-gap: 10px; }
+}
+@media (max-width: 700px) and (max-height: 760px) {
+  .home #journal p { display: none; }
+  .home #journal .guides { margin-top: 16px; }
+  .home #journal .portrait { width: 18svh; }
+  .home #journal .guides a { padding-block: 8px; }
+  .home .assessment figure { height: 16svh; }
+  .home .assessment figcaption { justify-content: flex-end; padding: 12px; }
+  .home .assessment figcaption span { display: none; }
+  .home .assessment strong { font-size: 24px; }
+  .home .assessment .guide { padding: 14px; }
+  .home .assessment h2 { font-size: 32px; }
+  .home .focus-guide .frame img { height: 14svh; }
+  .home .focus-guide .intro { margin-bottom: 8px; }
+  .home .focus-guide .intro h2 { font-size: 32px; }
+  .home .focus-guide h3 { font-size: 26px; }
+  .home .focus-guide .copy p { font-size: 14px; }
+}
+@media (min-width: 701px) and (max-width: 1020px) and (max-height: 850px) {
+  .home .focus-guide .intro span { display: none; }
+  .home .focus-guide .explorer { gap: 16px; }
+  .home #journal .portrait { width: 16svh; }
 }

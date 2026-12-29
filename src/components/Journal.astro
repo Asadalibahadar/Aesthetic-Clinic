@@ -9,9 +9,9 @@ import Compare from "@lucide/astro/icons/columns-2";
 import hairline from "../assets/clinical/hairline.webp";
 
 const guides = [
-  { icon: Notebook, title: "Your first visit", text: "Three things to jot down before your consultation.", href: "/contact/#first-visit" },
-  { icon: Camera, title: "Reading portraits", text: "See how light and camera angles change a photo.", href: "/gallery/#reading-portraits" },
-  { icon: Pencil, title: "Your hairline", text: "Describe the details you’d like to keep.", href: "/hair/#hairline" },
+  { icon: Notebook, title: "Your first visit", text: "Three things to jot down before your consultation.", href: "/journal/#first-visit" },
+  { icon: Camera, title: "Reading portraits", text: "See how light and camera angles change a photo.", href: "/journal/#reading-portraits" },
+  { icon: Pencil, title: "Your hairline", text: "Describe the details you’d like to keep.", href: "/journal/#hairline" },
   { icon: Search, title: "Hair loss assessment", text: "Trace when and where you first noticed thinning.", href: "/hair/#hair-loss-assessment" },
   { icon: Scissors, title: "Transplant planning", text: "Questions to ask about grafts and donor areas.", href: "/hair/#hair-transplant" },
   { icon: Compare, title: "Before and after", text: "Compare the hairline before and after graft placement.", href: "/gallery/#compare" },
@@ -19,7 +19,7 @@ const guides = [
 ---
 
 <section class="wrap" id="journal" aria-labelledby="journal-title">
-  <span class="tag">Patient guides</span>
+  <a class="tag" href="/journal/">Read the journal ↗</a>
   <h2 id="journal-title">The <em>journal</em></h2>
   <p>Explore hair restoration through clinical photos, personal observations and questions for your first visit.</p>
   <div class="guides">
@@ -30,7 +30,7 @@ const guides = [
     {guides.map(({icon: Icon, title, text, href}) => (
       <a href={href}>
         <span class="symbol"><Icon size={24} aria-hidden="true" /></span>
-        <span><strong>{title}</strong>{text}</span>
+        <span><strong>{title}</strong><span class="summary">{text}</span></span>
       </a>
     ))}
   </div>
@@ -41,7 +41,7 @@ const guides = [
     background: #f2eee7;
     text-align: center;
     padding-inline: 5vw;
-    padding-block: clamp(56px, 6vw, 112px);
+    padding-block: 3svh;
   }
   .tag {
     display: inline-block;
@@ -83,7 +83,7 @@ const guides = [
     top: -23%;
     mix-blend-mode: multiply;
   }
-  a {
+  .guides a {
     display: flex;
     align-items: center;
     gap: clamp(14px, 1.45vw, 28px);
@@ -115,15 +115,15 @@ const guides = [
     color: white;
     box-shadow: 0 0 0 5px #f2e9de;
   }
-  a:is(:hover, :focus-visible) { border-color: var(--gold); background: #fff9f0; }
+  .guides a:is(:hover, :focus-visible) { border-color: var(--gold); background: #fff9f0; }
   @media (max-width: 920px) {
     .guides { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-flow: row; }
     .portrait { grid-area: auto / 1 / auto / -1; width: min(62vw, 300px); margin: 0 auto 20px; }
-    a { height: 100%; }
+    .guides a { height: 100%; }
   }
   @media (max-width: 680px) {
     .guides { grid-template-columns: 1fr; gap: 14px; }
-    a { min-height: 108px; padding: 16px 24px 16px 18px; border-radius: 52px; }
+    .guides a { min-height: 108px; padding: 16px 24px 16px 18px; border-radius: 52px; }
     p { font-size: 16px; }
   }
 </style>
