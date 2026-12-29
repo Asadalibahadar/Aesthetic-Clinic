@@ -4,7 +4,7 @@ import man from "./assets/1506794778202-cad84cf45f1d.webp";
 import skin from "./assets/1570172619644-dfd03ed5d881.webp";
 export { woman, man, skin };
 export const contact = {
-  number: import.meta.env.PUBLIC_WHATSAPP || "",
+  number: import.meta.env.PUBLIC_WHATSAPP || "923125242695",
   email: import.meta.env.PUBLIC_EMAIL || "hello@genome.example",
   address:
     import.meta.env.PUBLIC_ADDRESS || "12 Garden Avenue, Suite 4, Lahore",
