@@ -73,11 +73,13 @@ import Down from "@lucide/astro/icons/arrow-down";
           </i>
         </button>
       </div>
-      <a href="#about" class="label flex gap-4 items-center">
+      <a href="#founder" class="label flex gap-4 items-center">
         Scroll to explore <Down size={19} />
       </a>
     </div>
   </section>
+  <Founder />
+  <ClinicalPhotos />
   <section class="wrap split" id="about">
     <div>
       <Image class="editorial" src={room} width={740} alt="" />
@@ -117,8 +119,6 @@ import Down from "@lucide/astro/icons/arrow-down";
       ))}
     </div>
   </section>
-  <Founder />
-  <ClinicalPhotos />
   <section class="wrap feature" id="journal">
     <h2>
       The <em>journal</em>
