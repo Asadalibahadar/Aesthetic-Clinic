@@ -805,11 +805,11 @@ small {
   aspect-ratio: 1;
   border-radius: 50%;
   color: white;
-  background: #108558;
+  background: #24D366;
   box-shadow: 0 4px 16px #15271e38, 0 0 0 1px #ffffff80;
 }
 .whatsapp:hover {
-  background: #0a7049;
+  box-shadow: 0 5px 18px #15271e50, 0 0 0 2px #ffffffbf;
 }
 .whatsapp:active {
   transform: scale(.96);
