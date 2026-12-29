@@ -3,7 +3,7 @@ import Founder from "../components/Founder.astro";
 import Layout from "../components/Layout.astro";
 import Journal from "../components/Journal.astro";
 import ClinicalPhotos from "../components/ClinicalPhotos.astro";
-import room from "../assets/1551076805-e1869033e561.webp";
+import Assessment from "../components/Assessment.astro";
 import questionsImage from "../assets/1576091160399-112ba8d25d1d.webp";
 import Questions from "../components/Questions.astro";
 import { Image } from "astro:assets";
@@ -80,24 +80,7 @@ import Down from "@lucide/astro/icons/arrow-down";
   </section>
   <Founder />
   <ClinicalPhotos />
-  <section class="wrap split" id="about">
-    <div>
-      <Image class="editorial" src={room} width={740} alt="" />
-    </div>
-    <div>
-      <h2>
-        What would you keep <em>exactly as it is?</em>
-      </h2>
-      <p>
-        It’s a question worth asking before any change. At GENOME, the
-        conversation begins with the features you love, alongside the ones you’d
-        like to talk about.
-      </p>
-      <a class="under" href="/about/">
-        Our approach <Arrow size={17} />
-      </a>
-    </div>
-  </section>
+  <Assessment />
   <section class="wrap feature" id="treatments">
     <h2>
       Areas of <em>focus</em>
