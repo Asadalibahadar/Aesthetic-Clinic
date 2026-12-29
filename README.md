@@ -1,11 +1,18 @@
-# GENOME
+# GENOME Aesthetic Clinic
 
-Use Node 24. Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before deploying the static dist directory. To repeat the layout checks, serve dist at http://127.0.0.1:4387 and run `node tests/browser.mjs` with Chrome installed. The checks open no external messaging service.
+Six-page website for GENOME Center for Aesthetics & Hair Restoration. Visitors can explore treatments, view clinical photos and prepare a WhatsApp consultation request for review before sending.
 
-## Publication checklist
+Built with Astro, TypeScript, Tailwind CSS, GSAP and Lucide.
 
-- Set PUBLIC_SITE to the final HTTPS origin, PUBLIC_ADDRESS to the confirmed address, PUBLIC_EMAIL to the verified email and PUBLIC_WHATSAPP to an international number with country code, digits only. Rebuild and check canonical links and sitemap. The example domain adds noindex. Until configured, WhatsApp opens the recipient picker. It sends nothing automatically.
-- Confirm the service list and have clinical copy reviewed before launch. Edit src/content.ts. Add verified profiles, stories and cases only with publication rights. The three photographs in src/assets/clinical appear on Home, Hair Restoration and Before & After. Confirm patient consent for all three placements before deployment. They show graft placement, not healed results.
-- The editorial stock photographs in src/assets came from images.unsplash.com/photo- followed by the filename without .webp. Keep the [Unsplash license](https://unsplash.com/license) and personality rights in mind. Confirm commercial permissions or replace with clinic-approved photography before public advertising.
+## Development
 
-The site uses WebP photos in `src/assets` and the logo in `public/genome.webp`. Original images and design tools stay local. The optional conversion script requires the local `GENOME Images` folder and is separate from the site build.
+Use Node.js 24. Run `npm ci` to install dependencies and `npm run dev` to start Astro.
+
+Run `npm run check && npm run build` before deployment. For layout tests, install Chrome, run `npm run preview -- --host 127.0.0.1 --port 4387` and run `node tests/browser.mjs` in another terminal.
+
+## Launch checklist
+
+- Set `PUBLIC_SITE` (HTTPS origin), `PUBLIC_ADDRESS`, `PUBLIC_EMAIL` and `PUBLIC_WHATSAPP` (international number with country code) in the build environment. The example domain enables `noindex`. An unset WhatsApp number opens the recipient picker.
+- Review services and clinical copy in `src/content.ts`. Verify profiles, stories and cases. Confirm patient consent for Home, Hair Restoration and Before & After. The photos document graft placement before healing.
+- Check commercial and likeness rights for [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/) photos. WebP assets live in `src/assets/` and `public/genome.webp`. Only the optional `scripts/optimize-images.mjs` requires local `GENOME Images/` originals.
+- Rebuild, verify canonical URLs and the sitemap, then deploy `dist/` to a static host that supports `_redirects`.
