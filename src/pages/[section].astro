@@ -1,0 +1,273 @@
+---
+import { Image } from "astro:assets";
+import team from "../assets/1579684385127-1ef15d508118.jpg";
+import notes from "../assets/1576091160550-2173dba999ef.jpg";
+import ClinicalPhotos from "../components/ClinicalPhotos.astro";
+import surgery from "../assets/pexels/21810006.jpg";
+import facial from "../assets/pexels/4586713.jpg";
+import operatingRoom from "../assets/pexels/7108224.jpg";
+import injection from "../assets/pexels/4586711.jpg";
+import preparation from "../assets/pexels/27138344.jpg";
+import Layout from "../components/Layout.astro";
+import Contact from "../components/Contact.astro";
+import Founder from "../components/Founder.astro";
+import Gallery from "../components/Gallery.astro";
+import Questions from "../components/Questions.astro";
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+import {
+  articles,
+  pages,
+  type Section,
+  contact,
+  treatments,
+  profiles,
+  stories,
+} from "../content";
+export function getStaticPaths() {
+  return Object.keys(pages).map((section) => ({ params: { section } }));
+}
+const key = Astro.params.section as Section;
+const [, title, description] = pages[key];
+const intro = description;
+const image =
+  key === "hair" ? surgery : key === "aesthetics" ? facial : operatingRoom;
+---
+
+<Layout title={title} description={intro}>
+  {key === "gallery" ? (
+    <>
+      <ClinicalPhotos page />
+      <Gallery />
+    </>
+  ) : (
+    <section class="wrap inner">
+      <div class:list={{ booking: key === "contact", interior: true }}>
+        <div>
+          <a class="label" href="/">
+            GENOME
+          </a>
+          <h1>{title}</h1>
+          <p>{intro}</p>
+          {key === "about" && (
+            <>
+              <p>
+                GENOME brings aesthetic treatments and hair restoration
+                together. You might arrive with a specific procedure in mind or
+                just a question about a change you’ve noticed. Either is a good
+                place to begin.
+              </p>
+              <a class="row" href="#founder">
+                Meet Gawhar Ali <Arrow />
+              </a>
+              <a class="row" href="#specialists">
+                Our specialists <Arrow />
+              </a>
+            </>
+          )}
+          {treatments
+            .filter((t) => t.group === key)
+            .map((t) => (
+              <section id={t.slug}>
+                <h2>{t.title}</h2>
+                <p>{t.intro}</p>
+                <details>
+                  <summary>Questions for your consultation</summary>
+                  <ul class="list-disc pl-5 leading-7 mb-6 space-y-4">
+                    {t.topics.map((topic) => (
+                      <li>{topic}</li>
+                    ))}
+                  </ul>
+                  {"source" in t && (
+                    <p>
+                      <a class="underline" href={t.source}>
+                        NHS guide to hair transplants
+                      </a>
+                    </p>
+                  )}
+                </details>
+              </section>
+            ))}
+          {(key === "hair" || key === "aesthetics") && (
+            <p>
+              Confirm availability with GENOME. Ask your clinician about
+              suitability, risks, alternatives and aftercare.
+            </p>
+          )}
+          {key === "contact" && (
+            <aside>
+              <h2>Contact details</h2>
+              {(!contact.number ||
+                !import.meta.env.PUBLIC_ADDRESS ||
+                !import.meta.env.PUBLIC_EMAIL) && (
+                <p>
+                  Preview only · Sample details. Please wait for verified
+                  contact information before booking or visiting.
+                </p>
+              )}
+              <address class="not-italic leading-8">
+                {contact.address}
+                <br />
+                {contact.email}
+                <br />
+                {contact.number || "+1 202 555 0142"}
+              </address>
+            </aside>
+          )}
+          {key !== "contact" && (
+            <a class="btn" href="/contact/">
+              Book a Consultation <Arrow size={18} />
+            </a>
+          )}
+        </div>
+        {key === "contact" ? (
+          <Contact />
+        ) : (
+          <Image
+            src={image}
+            widths={[520, 850, 1200]}
+            sizes="(max-width:800px) 92vw, 38vw"
+            alt=""
+            loading="eager"
+          />
+        )}
+      </div>
+    </section>
+  )}
+  {key === "hair" && <ClinicalPhotos />}
+  {key === "hair" && (
+    <section class="wrap split feature">
+      <Image
+        src={preparation}
+        width={850}
+        alt="Gloved hands working with fine instruments"
+      />
+      <div>
+        <h2>
+          How are grafts <em>placed?</em>
+        </h2>
+        <p>
+          Explore front and overhead photographs of graft placement. Ask your
+          clinician how they would plan the shape of your hairline and which
+          areas they would prioritise.
+        </p>
+        <a class="under" href="/gallery/#compare">
+          Compare the hairlines <Arrow size={17} />
+        </a>
+      </div>
+    </section>
+  )}
+  {key === "aesthetics" && (
+    <section class="wrap split feature">
+      <Image
+        src={injection}
+        width={850}
+        alt="Close-up of a clinician preparing a facial injection"
+      />
+      <div>
+        <h2>
+          Considering <em>injections?</em>
+        </h2>
+        <p>
+          Bring one specific question to your consultation. For example, how
+          might treatment affect your expression when you smile?
+        </p>
+        <p>
+          Ask which product the clinician recommends, who would administer it
+          and what support is available afterwards. Confirm treatment
+          availability before booking.
+        </p>
+        <a class="under" href="/contact/">
+          Ask about a consultation <Arrow size={17} />
+        </a>
+      </div>
+    </section>
+  )}
+  {key === "about" && (
+    <>
+      <Founder />
+      <section class="wrap split" id="specialists">
+        <div>
+          <h2>Our specialists</h2>
+          <Image class="editorial" src={team} width={760} alt="" />
+        </div>
+        <div>
+          {profiles.length ? (
+            profiles.map((p) => (
+              <>
+                <h3>{p.name}</h3>
+                <p>{p.bio}</p>
+              </>
+            ))
+          ) : (
+            <>
+              <p>
+                Our doctors work with founder Gawhar Ali and the clinical team
+                at GENOME. Individual specialist profiles are awaiting
+                verification.
+              </p>
+              <p>
+                Before your visit, ask for the name and registration details of
+                the clinician you’ll meet and who will perform each part of your
+                procedure.
+              </p>
+            </>
+          )}
+          <a class="under" href="/contact/#faq">
+            Questions before your visit <Arrow size={17} />
+          </a>
+        </div>
+      </section>
+    </>
+  )}
+  {key === "gallery" && (
+    <section class="wrap split feature" id="testimonials">
+      <h2>Patient stories</h2>
+      <div>
+        {stories.length ? (
+          stories.map((s) => (
+            <blockquote>
+              <p>{s.quote}</p>
+              <cite>{s.credit}</cite>
+            </blockquote>
+          ))
+        ) : (
+          <p>
+            No patient stories are published yet. During your consultation, ask
+            whether patients with similar goals have given permission to share
+            their experiences.
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+  {key === "contact" && (
+    <section class="wrap split feature" id="faq">
+      <div>
+        <h2>FAQs</h2>
+        <Image class="editorial" src={notes} width={760} alt="" />
+      </div>
+      <div>
+        <Questions />
+      </div>
+    </section>
+  )}
+  {articles
+    .filter((a) => a.group === key)
+    .map((a) => (
+      <article class="wrap split" id={a.slug}>
+        <div class="label">
+          The GENOME journal
+          <Image class="editorial" src={a.image} width={760} alt="" />
+        </div>
+        <div>
+          <h2>{a.title}</h2>
+          {a.paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+          <a class="under" href={key === "contact" ? "#main" : "/contact/"}>
+            Book a consultation <Arrow size={17} />
+          </a>
+        </div>
+      </article>
+    ))}
+</Layout>

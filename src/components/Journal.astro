@@ -1,0 +1,19 @@
+---
+import { articles } from "../content";
+import { Image } from "astro:assets";
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+---
+
+<div class="journal grid md:grid-cols-3 gap-9">
+  {articles.map((a) => (
+    <a href={"/" + a.group + "/#" + a.slug}>
+      <div class="overflow-hidden">
+        <Image src={a.image} alt="" width={660} format="webp" />
+      </div>
+      <h3 class="flex justify-between gap-3">
+        {a.title}
+        <Arrow size={22} />
+      </h3>
+    </a>
+  ))}
+</div>

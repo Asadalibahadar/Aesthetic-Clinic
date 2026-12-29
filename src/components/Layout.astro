@@ -1,0 +1,235 @@
+---
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource-variable/manrope";
+import "../style.css";
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+import X from "@lucide/astro/icons/x";
+import { pages, type Section } from "../content";
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+const links = Object.keys(pages) as Section[];
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{home ? 'GENOME — '+title : title+' | GENOME'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    {url.hostname.endsWith(".example") && (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="icon" href="/genome.webp" />
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="flex items-center justify-between">
+      <a class="logo" href="/">
+        <img src="/genome.webp" width="54" height="54" alt="" />
+        GENOME
+      </a>
+      <nav class="desktop flex items-center" aria-label="Primary">
+        {links
+          .slice(0, 4)
+
+          .map((k) => (
+            <a href={"/" + k + "/"}>{pages[k][0]}</a>
+          ))}
+      </nav>
+      <div class="flex items-center gap-6">
+        <a class="btn outline-btn" href="/contact/">
+          Book Consultation <Arrow size={18} />
+        </a>
+        <button id="open" aria-label="Open menu" aria-haspopup="dialog">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+    <dialog aria-label="Site menu">
+      <div class="flex justify-between items-center mb-6">
+        <span class="label">Menu</span>
+        <button aria-label="Close menu" id="close">
+          <X />
+        </button>
+      </div>
+      <nav>
+        <a href="/">Home</a>
+        {links.map((k) => (
+          <a href={"/" + k + "/"}>{pages[k][0]}</a>
+        ))}
+      </nav>
+    </dialog>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="flex justify-between gap-8 flex-wrap items-start">
+        <div>
+          <a class="logo" href="/">
+            <img src="/genome.webp" width="54" height="54" alt="" />
+            GENOME
+          </a>
+          <p class="mt-4 text-sm">Center for Aesthetics & Hair Restoration</p>
+        </div>
+        <nav
+          aria-label="Footer"
+          class="grid grid-cols-2 gap-x-10 gap-y-4 text-sm"
+        >
+          {links.map((k) => (
+            <a href={"/" + k + "/"}>{pages[k][0]}</a>
+          ))}
+        </nav>
+      </div>
+      <div class="fine">
+        © {new Date().getFullYear()} GENOME · Stock photography illustrates
+        treatments and clinical settings. Treatment guides are for discussion
+        with a qualified clinician.
+      </div>
+    </footer>
+    <script>
+      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+      if ("IntersectionObserver" in window && motion.matches) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.intersectionRatio < 0.3) continue;
+              observer.unobserve(entry.target);
+              revealHeading(entry.target, entry.boundingClientRect);
+            }
+          },
+          { threshold: 0.3 },
+        );
+        document
+          .querySelectorAll("main h1, main h2, main h3")
+          .forEach((heading) => {
+            heading.classList.add("heading-pending");
+            observer.observe(heading);
+            heading.addEventListener("rewrite", () => revealHeading(heading));
+          });
+        motion.addEventListener(
+          "change",
+          () => {
+            observer.disconnect();
+            document
+              .querySelectorAll(".heading-pending")
+              .forEach((h) => h.classList.remove("heading-pending"));
+            document
+              .getAnimations()
+              .filter((a) => a.id === "heading-write")
+              .forEach((a) => a.cancel());
+          },
+          { once: true },
+        );
+      }
+
+      function revealHeading(heading: Element, bounds?: DOMRectReadOnly) {
+        heading.classList.remove("heading-pending");
+        if (!motion.matches) return;
+        heading
+          .getAnimations()
+          .filter((a) => a.id === "heading-write")
+          .forEach((a) => a.cancel());
+        // Measure rendered text so wrapping, kerning and screen-reader text stay intact.
+        const box = bounds ?? heading.getBoundingClientRect();
+        const lines: { top: number; left: number; right: number }[] = [];
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        while (walker.nextNode()) {
+          if (!walker.currentNode.textContent?.trim()) continue;
+          range.selectNodeContents(walker.currentNode);
+          for (const rect of range.getClientRects()) {
+            if (!rect.width) continue;
+            const top = rect.top - box.top;
+            const line = lines.at(-1);
+            if (line && Math.abs(line.top - top) < rect.height / 2) {
+              line.right = Math.max(line.right, rect.right - box.left);
+            } else {
+              lines.push({
+                top,
+                left: rect.left - box.left,
+                right: rect.right - box.left,
+              });
+            }
+          }
+        }
+        if (!lines.length) return;
+        const frames = lines.flatMap((line, i) => {
+          const y = i ? (i * box.height) / lines.length : -box.height;
+          const bottom =
+            i + 1 === lines.length
+              ? box.height * 2
+              : ((i + 1) * box.height) / lines.length;
+          return [line.left - 12, line.right + 16].map((x, j) => ({
+            offset: (i + j) / lines.length,
+            clipPath: `polygon(-20% -100%,120% -100%,120% ${y}px,${x}px ${y}px,${x}px ${bottom}px,-20% ${bottom}px)`,
+          }));
+        });
+        const duration = 1200;
+        const animation = heading.animate(frames, {
+          id: "heading-write",
+          duration,
+          easing: "ease-in-out",
+        });
+        // The cover and slide changes run independently of scrolling.
+        if (!bounds || heading.matches("h1")) return;
+
+        const startY = window.scrollY;
+        const distance = window.innerHeight * 0.3;
+        const initial = Math.max(
+          0,
+          (window.innerHeight - box.top - box.height * 0.3) / distance,
+        );
+        if (initial >= 1) {
+          animation.finish();
+          return;
+        }
+        // Let the animation clock finish the text at rest. Accelerate smoothly
+        // when the reader scrolls ahead, without replaying on reverse scroll.
+        let furthest = initial;
+        let previous = performance.now();
+        function followScroll(now: number) {
+          if (animation.playState !== "running") return;
+          const elapsed = Math.max(0, now - previous);
+          previous = now;
+          furthest = Math.min(
+            1,
+            Math.max(furthest, initial + (scrollY - startY) / distance),
+          );
+          const progress = Number(animation.currentTime) / duration;
+          const targetRate = 1 + Math.max(0, furthest - progress) * 5;
+          const rate = animation.playbackRate;
+          const next =
+            rate + (targetRate - rate) * (1 - Math.exp(-elapsed / 100));
+          if (Math.abs(next - rate) > 0.01) animation.updatePlaybackRate(next);
+          requestAnimationFrame(followScroll);
+        }
+        requestAnimationFrame(followScroll);
+      }
+      const menu = document.querySelector("dialog")!;
+      document
+        .querySelector("#open")!
+        .addEventListener("click", () => menu.showModal());
+      document
+        .querySelector("#close")!
+        .addEventListener("click", () => menu.close());
+      menu.addEventListener("click", (e) => {
+        if (e.clientX < menu.getBoundingClientRect().left) menu.close();
+      });
+    </script>
+  </body>
+</html>

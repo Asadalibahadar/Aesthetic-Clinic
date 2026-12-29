@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+.astro/
+dist/
+.taste-skill/

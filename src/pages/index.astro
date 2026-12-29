@@ -1,0 +1,230 @@
+---
+import Founder from "../components/Founder.astro";
+import Layout from "../components/Layout.astro";
+import Journal from "../components/Journal.astro";
+import ClinicalPhotos from "../components/ClinicalPhotos.astro";
+import room from "../assets/1551076805-e1869033e561.jpg";
+import questionsImage from "../assets/1576091160399-112ba8d25d1d.jpg";
+import Questions from "../components/Questions.astro";
+import { Image } from "astro:assets";
+import facial from "../assets/pexels/29648624.jpg";
+import procedure from "../assets/pexels/32260065.jpg";
+import transplant from "../assets/pexels/20845681.jpg";
+import treatment from "../assets/pexels/4586713.jpg";
+import { skin } from "../content";
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+import Left from "@lucide/astro/icons/arrow-left";
+import Right from "@lucide/astro/icons/arrow-right";
+import Down from "@lucide/astro/icons/arrow-down";
+---
+
+<Layout
+  home
+  title="Center for Aesthetics & Hair Restoration"
+  description="Explore aesthetic treatments and hair transplantation with GENOME. Read consultation guides and request a visit for skin or hair concerns."
+>
+  <section class="cover" aria-label="Featured services">
+    {[transplant, facial, treatment].map((image, i) => (
+      <div class="photo" hidden={i !== 0}>
+        <Image
+          src={image}
+          alt=""
+          widths={[640, 960, 1400, 1700]}
+          sizes="(max-width: 760px) 100vw, 70vw"
+          loading="eager"
+          fetchpriority={i ? "low" : "high"}
+          quality={86}
+        />
+      </div>
+    ))}
+    <div class="copy">
+      <div class="label flex items-center gap-4">
+        <span></span>Center for Aesthetics & Hair Restoration
+      </div>
+      <h1 aria-live="off">
+        <span>Your hair,</span>
+        <br />
+        <em>your identity.</em>
+      </h1>
+      <div class="actions flex items-center flex-wrap">
+        <a class="btn" href="/contact/">
+          Book a Consultation <Arrow size={19} />
+        </a>
+        <a class="under" id="explore" href="/hair/">
+          Hair Restoration
+        </a>
+      </div>
+    </div>
+    <div class="rail flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="circle" aria-label="Previous slide">
+          <Left size={21} />
+        </button>
+        <button class="circle" aria-label="Next slide">
+          <Right size={21} />
+        </button>
+        <button
+          class="count flex items-center"
+          aria-label="Pause slideshow"
+          title="Pause slideshow"
+        >
+          <i aria-hidden="true">
+            <b></b>
+          </i>
+        </button>
+      </div>
+      <a href="#about" class="label flex gap-4 items-center">
+        Scroll to explore <Down size={19} />
+      </a>
+    </div>
+  </section>
+  <section class="wrap split" id="about">
+    <div>
+      <Image class="editorial" src={room} width={740} alt="" />
+    </div>
+    <div>
+      <h2>
+        What would you keep <em>exactly as it is?</em>
+      </h2>
+      <p>
+        It’s a question worth asking before any change. At GENOME, the
+        conversation begins with the features you love, alongside the ones you’d
+        like to talk about.
+      </p>
+      <a class="under" href="/about/">
+        Our approach <Arrow size={17} />
+      </a>
+    </div>
+  </section>
+  <section class="wrap feature" id="treatments">
+    <h2>
+      Areas of <em>focus</em>
+    </h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      {[
+        [skin, "Aesthetic treatments", "aesthetics"],
+        [procedure, "Hair restoration", "hair"],
+      ].map(([img, label, link]) => (
+        <a href={"/" + link + "/"}>
+          <div class="overflow-hidden">
+            <Image src={img as ImageMetadata} alt="" width={900} />
+          </div>
+          <h3 class="flex justify-between items-center">
+            {String(label)}
+            <Arrow />
+          </h3>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Founder />
+  <ClinicalPhotos />
+  <section class="wrap feature" id="journal">
+    <h2>
+      The <em>journal</em>
+    </h2>
+    <Journal />
+  </section>
+  <section class="wrap split">
+    <div>
+      <h2>FAQs</h2>
+      <Image class="editorial" src={questionsImage} width={720} alt="" />
+    </div>
+    <div>
+      <Questions limit={3} />
+      <a href="/contact/#faq" class="under">
+        All questions <Arrow size={17} />
+      </a>
+    </div>
+  </section>
+  <section class="wrap closing">
+    <h2>Start with a conversation.</h2>
+    <a class="btn" href="/contact/">
+      Book a Consultation <Arrow size={18} />
+    </a>
+  </section>
+  <script>
+    import { gsap } from "gsap";
+    const slides = [
+      ["Your hair,", "your identity.", "Hair Restoration", "/hair/"],
+      ["The art of", "natural beauty.", "Explore Treatments", "#treatments"],
+      ["A closer look", "at your skin.", "Explore Aesthetics", "/aesthetics/"],
+    ];
+    let active = 0;
+    const photos = document.querySelectorAll<HTMLElement>(".photo");
+    const link = document.querySelector<HTMLAnchorElement>("#explore")!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const toggle = document.querySelector<HTMLButtonElement>(".count")!;
+    const heading = document.querySelector("h1")!;
+    const progress = document
+      .querySelector(".count b")!
+      .animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+        duration: 6000,
+        fill: "both",
+        easing: "linear",
+      });
+    let paused = motion.matches;
+    let visible = true;
+    function sync() {
+      toggle.setAttribute(
+        "aria-label",
+        paused ? "Play slideshow" : "Pause slideshow",
+      );
+      toggle.title = paused ? "Play slideshow" : "Pause slideshow";
+      heading.setAttribute("aria-live", paused ? "polite" : "off");
+      if (paused || document.hidden || !visible) progress.pause();
+      else progress.play();
+    }
+    function advance(step: number) {
+      active = (active + step + slides.length) % slides.length;
+      progress.currentTime = 0;
+      sync();
+      const [line, accent, label, url] = slides[active];
+      // Stack in DOM order. Fade higher layers away to reveal an earlier slide.
+      const next = photos[active];
+      const visibleLayers = Array.from(photos).filter(
+        (photo) => !photo.hidden || photo === next,
+      );
+      if (next.hidden)
+        gsap.set(next, { opacity: next === visibleLayers[0] ? 1 : 0 });
+      next.hidden = false;
+      gsap.to(visibleLayers, {
+        opacity: (i: number) => (i <= visibleLayers.indexOf(next) ? 1 : 0),
+        duration: motion.matches ? 0 : 1.2,
+        ease: "sine.inOut",
+        overwrite: true,
+        onComplete: () => {
+          if (next !== photos[active]) return;
+          photos.forEach((photo) => (photo.hidden = photo !== next));
+        },
+      });
+      document.querySelector("h1 span")!.textContent = line;
+      document.querySelector("h1 em")!.textContent = accent;
+      link.textContent = label;
+      link.href = url;
+      if (!motion.matches) {
+        document.querySelector("h1")!.dispatchEvent(new Event("rewrite"));
+      }
+    }
+    progress.onfinish = () => advance(1);
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      sync();
+    });
+    document
+      .querySelectorAll(".circle")
+      .forEach((button, i) =>
+        button.addEventListener("click", () => advance(i ? 1 : -1)),
+      );
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", () => {
+      paused = motion.matches;
+      sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(document.querySelector(".cover")!);
+    sync();
+  </script>
+</Layout>

@@ -1,0 +1,14 @@
+---
+import { questions } from "../content";
+import Plus from "@lucide/astro/icons/plus";
+---
+
+{questions.slice(0, Astro.props.limit).map(([q, a]) => (
+  <details>
+    <summary>
+      {q}
+      <Plus size={20} />
+    </summary>
+    <p>{a}</p>
+  </details>
+))}

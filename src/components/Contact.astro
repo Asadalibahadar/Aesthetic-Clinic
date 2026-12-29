@@ -1,0 +1,70 @@
+---
+import { contact } from "../content";
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+---
+
+<form data-phone={contact.number}>
+  <label>
+    Area of interest
+    <select name="topic">
+      <option>Aesthetic treatments</option>
+      <option>Hair restoration</option>
+      <option>Both skin and hair</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+  <label>
+    Preferred appointment time
+    <input name="when" placeholder="e.g. Tuesday afternoon" maxlength="80" />
+  </label>
+  <small>
+    Leave out personal medical details. No information is stored on this
+    website.
+  </small>
+  <button class="btn">
+    Review request <Arrow size={18} />
+  </button>
+  <div hidden aria-live="polite" id="draft">
+    <p></p>
+    {!contact.number && (
+      <small>
+        Preview only. WhatsApp will ask you to choose a recipient. No clinic
+        number is connected.
+      </small>
+    )}
+    <a
+      class="btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      href="https://wa.me/"
+    >
+      Open WhatsApp <Arrow size={18} />
+    </a>
+  </div>
+</form>
+<script>
+  const form = document.querySelector("form")!;
+  const draft = document.querySelector<HTMLElement>("#draft")!;
+  form.oninput = () => (draft.hidden = true);
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const time = String(data.get("when")).trim();
+    const topic = data.get("topic");
+    const message =
+      "Hello GENOME, I’d like to request a consultation. " +
+      (topic === "Not sure yet"
+        ? "I’d like help choosing a service."
+        : "My interest is " + String(topic).toLowerCase() + ".") +
+      (time ? " My preferred time is " + time + "." : "") +
+      " Could you confirm availability and the consultation fee?";
+    draft.querySelector("p")!.textContent = message;
+    draft.querySelector("a")!.href =
+      "https://wa.me/" +
+      form.dataset.phone?.replace(/\D/g, "") +
+      "?text=" +
+      encodeURIComponent(message);
+    draft.hidden = false;
+    draft.querySelector("a")!.focus();
+  };
+</script>
