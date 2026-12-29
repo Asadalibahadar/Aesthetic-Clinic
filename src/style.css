@@ -323,19 +323,12 @@ main p {
 .feature h2 {
   margin-bottom: 48px;
 }
-.feature img,
-.journal img {
+.feature img {
   width: 100%;
   aspect-ratio: 1.16;
   object-fit: cover;
   object-position: 50% 30%;
   transition: transform 0.65s;
-}
-.journal img {
-  aspect-ratio: 0.88;
-}
-.journal h3 {
-  font-size: clamp(28px, 2.3vw, 44px);
 }
 main a:hover img {
   transform: scale(1.035);

@@ -1,19 +1,129 @@
 ---
-import { articles } from "../content";
 import { Image } from "astro:assets";
-import Arrow from "@lucide/astro/icons/arrow-up-right";
+import Notebook from "@lucide/astro/icons/notebook-pen";
+import Camera from "@lucide/astro/icons/camera";
+import Pencil from "@lucide/astro/icons/pencil-ruler";
+import Search from "@lucide/astro/icons/search";
+import Scissors from "@lucide/astro/icons/scissors";
+import Compare from "@lucide/astro/icons/columns-2";
+import hairline from "../assets/clinical/hairline.webp";
+
+const guides = [
+  { icon: Notebook, title: "Your first visit", text: "Three things to jot down before your consultation.", href: "/contact/#first-visit" },
+  { icon: Camera, title: "Reading portraits", text: "See how light and camera angles change a photo.", href: "/gallery/#reading-portraits" },
+  { icon: Pencil, title: "Your hairline", text: "Describe the details you’d like to keep.", href: "/hair/#hairline" },
+  { icon: Search, title: "Hair loss assessment", text: "Trace when and where you first noticed thinning.", href: "/hair/#hair-loss-assessment" },
+  { icon: Scissors, title: "Transplant planning", text: "Questions to ask about grafts and donor areas.", href: "/hair/#hair-transplant" },
+  { icon: Compare, title: "Before and after", text: "Compare the hairline before and after graft placement.", href: "/gallery/#compare" },
+];
 ---
 
-<div class="journal grid md:grid-cols-3 gap-9">
-  {articles.map((a) => (
-    <a href={"/" + a.group + "/#" + a.slug}>
-      <div class="overflow-hidden">
-        <Image src={a.image} alt="" width={660} format="webp" />
-      </div>
-      <h3 class="flex justify-between gap-3">
-        {a.title}
-        <Arrow size={22} />
-      </h3>
-    </a>
-  ))}
-</div>
+<section class="wrap" id="journal" aria-labelledby="journal-title">
+  <span class="tag">Patient guides</span>
+  <h2 id="journal-title">The <em>journal</em></h2>
+  <p>Explore hair restoration through clinical photos, personal observations and questions for your first visit.</p>
+  <div class="guides">
+    <div class="portrait">
+      <Image src={hairline} alt="A view from above showing thinning along the hairline"
+        widths={[400, 720, 1080]} sizes="(max-width: 920px) 460px, 44vw" loading="lazy" />
+    </div>
+    {guides.map(({icon: Icon, title, text, href}) => (
+      <a href={href}>
+        <span class="symbol"><Icon size={24} aria-hidden="true" /></span>
+        <span><strong>{title}</strong>{text}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  #journal {
+    background: #f2eee7;
+    text-align: center;
+    padding-inline: 5vw;
+    padding-block: clamp(56px, 6vw, 112px);
+  }
+  .tag {
+    display: inline-block;
+    border-radius: 30px;
+    border: 1px solid #79583e55;
+    background: #ebe0d3;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  em, .tag { color: var(--gold); }
+  h2 { margin-top: 18px; }
+  p { margin: 16px auto clamp(36px, 4vw, 76px); max-width: 51ch; text-wrap: balance; }
+  .guides {
+    display: grid;
+    grid-template-columns: 1fr .96fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 18px 2vw;
+    max-width: 1660px;
+    margin-inline: auto;
+  }
+  .portrait {
+    position: relative;
+    grid-area: 1 / 2 / 4 / 3;
+    border-radius: 50% / 40%;
+    aspect-ratio: 4/5;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px #dfcbb4;
+    background: #dcc4aa;
+  }
+  img {
+    position: absolute;
+    max-width: none;
+    width: 151%;
+    left: -25.5%;
+    top: -23%;
+    mix-blend-mode: multiply;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.45vw, 28px);
+    text-align: left;
+    background: #fffefa;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 18px 7% 18px 5%;
+    min-height: clamp(120px, 9vw, 158px);
+    font-size: clamp(14px, 1vw, 18px);
+    line-height: 1.5;
+    color: #5c554e;
+  }
+  strong {
+    display: block;
+    color: var(--ink);
+    font-size: clamp(17px, 1.3vw, 24px);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .symbol {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(46px, 4.6vw, 78px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 0 0 5px #f2e9de;
+  }
+  a:is(:hover, :focus-visible) { border-color: var(--gold); background: #fff9f0; }
+  @media (max-width: 920px) {
+    .guides { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-flow: row; }
+    .portrait { grid-area: auto / 1 / auto / -1; width: min(62vw, 300px); margin: 0 auto 20px; }
+    a { height: 100%; }
+  }
+  @media (max-width: 680px) {
+    .guides { grid-template-columns: 1fr; gap: 14px; }
+    a { min-height: 108px; padding: 16px 24px 16px 18px; border-radius: 52px; }
+    p { font-size: 16px; }
+  }
+</style>
