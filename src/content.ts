@@ -1,9 +1,8 @@
-import planning from "./assets/pexels/13060605.jpg";
-import woman from "./assets/1526510747491-58f928ec870f.jpg";
-import man from "./assets/1506794778202-cad84cf45f1d.jpg";
-import skin from "./assets/1570172619644-dfd03ed5d881.jpg";
-import model from "./assets/1524504388940-b1c1722653e1.jpg";
-export { woman, man, skin, model };
+import planning from "./assets/pexels/13060605.webp";
+import woman from "./assets/1526510747491-58f928ec870f.webp";
+import man from "./assets/1506794778202-cad84cf45f1d.webp";
+import skin from "./assets/1570172619644-dfd03ed5d881.webp";
+export { woman, man, skin };
 export const contact = {
   number: import.meta.env.PUBLIC_WHATSAPP || "",
   email: import.meta.env.PUBLIC_EMAIL || "hello@genome.example",
