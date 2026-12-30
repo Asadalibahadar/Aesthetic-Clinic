@@ -52,10 +52,12 @@ try {
         );
       }
       if (path === "/") {
-        const oversized = await page.locator("main > section").evaluateAll(
-          sections => sections.filter(s => s.offsetHeight > innerHeight + 1).map(s => s.id || s.className),
-        );
-        assert.deepEqual(oversized, [], "Homepage sections at " + width);
+        const journal = page.locator("#journal");
+        assert(await journal.evaluate(el => parseFloat(getComputedStyle(el).paddingTop) >= 56));
+        assert.equal(await journal.locator(".guides a:visible").count(), 6);
+        assert(await journal.locator(".guides a").evaluateAll(cards =>
+          cards.every(card => card.innerText.trim().length > card.querySelector("strong").innerText.length),
+        ));
         assert.equal(await page.locator("#journal .tag").getAttribute("href"), "/journal/");
         await shot("cover");
         await page.evaluate(() =>

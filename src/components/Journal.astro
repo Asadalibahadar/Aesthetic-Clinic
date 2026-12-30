@@ -30,7 +30,7 @@ const guides = [
     {guides.map(({icon: Icon, title, text, href}) => (
       <a href={href}>
         <span class="symbol"><Icon size={24} aria-hidden="true" /></span>
-        <span><strong>{title}</strong><span class="summary">{text}</span></span>
+        <span><strong>{title}</strong>{text}</span>
       </a>
     ))}
   </div>
@@ -41,6 +41,7 @@ const guides = [
     background: #f2eee7;
     text-align: center;
     padding-inline: 5vw;
+    padding-block: clamp(56px, 6vw, 112px);
   }
   .tag {
     display: inline-block;
