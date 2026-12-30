@@ -11,6 +11,7 @@ import clinical from "../assets/gawhar-ali-clinical.webp";
       <Image
         src={clinical}
         alt="Gawhar Ali in surgical scrubs"
+        width={856}
         widths={[640, 856]}
         sizes="(max-width: 800px) 145vw, 65vw"
       />
@@ -18,8 +19,9 @@ import clinical from "../assets/gawhar-ali-clinical.webp";
     <Image
       src={portrait}
       alt=""
-      widths={[300, 600]}
-      sizes="(max-width: 800px) 50vw, 22vw"
+      width={300}
+      widths={[240, 300, 480, 600]}
+      sizes="(max-width: 800px) 39vw, 16vw"
     />
   </div>
   <div>
@@ -28,8 +30,9 @@ import clinical from "../assets/gawhar-ali-clinical.webp";
       Gawhar <em>Ali</em>
     </h2>
     <p>
-      Gawhar Ali works as a surgical technician at the Burn and Plastic Surgery
-      Center in Peshawar, where his focus is assisting with skin surgery.
+      Gawhar Ali works as a surgical technician at the{" "}
+      <strong>“Burn and Plastic Surgery Center in Peshawar”</strong>, where his
+      focus is assisting with skin surgery.
     </p>
     <p>
       At GENOME, he brings that experience to a team of doctors working together
@@ -41,6 +44,10 @@ import clinical from "../assets/gawhar-ali-clinical.webp";
   </div>
 </section>
 <style>
+  strong {
+    font-weight: 700;
+    color: var(--gold);
+  }
   .founder {
     display: grid;
     grid-template-columns: 1fr 1fr;

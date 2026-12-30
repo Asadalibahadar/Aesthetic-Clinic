@@ -1,8 +1,7 @@
 import planning from "./assets/pexels/13060605.webp";
 import woman from "./assets/1526510747491-58f928ec870f.webp";
 import man from "./assets/1506794778202-cad84cf45f1d.webp";
-import skin from "./assets/1570172619644-dfd03ed5d881.webp";
-export { woman, man, skin };
+export { man };
 export const contact = {
   number: import.meta.env.PUBLIC_WHATSAPP || "923125242695",
   email: import.meta.env.PUBLIC_EMAIL || "hello@genome.example",
@@ -33,7 +32,7 @@ export const pages = {
   contact: [
     "Contact",
     "Book a consultation",
-    "Tell us what you’d like to discuss and when you’re available. You can review your message before sending it.",
+    "Choose a service and suggest a time. We’ll confirm availability on WhatsApp.",
   ],
 } as const;
 export type Section = keyof typeof pages;
@@ -143,12 +142,11 @@ export const questions = [
   ],
   [
     "Can I request a specific appointment time?",
-    "Enter your preferred day and time on the consultation form. For example, you can ask for a Tuesday afternoon.",
+    "Choose a date and an hourly slot from 2 PM to 6 PM Pakistan time. The clinic will confirm availability on WhatsApp.",
   ],
   [
     "Is my appointment confirmed when I send a message?",
     "A message is a request. Wait for a reply confirming the date, time and location before you travel.",
   ],
 ];
-export const profiles: { name: string; bio: string }[] = [];
 export const stories: { quote: string; credit: string }[] = [];

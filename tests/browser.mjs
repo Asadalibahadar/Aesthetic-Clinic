@@ -53,21 +53,20 @@ try {
       }
       if (path === "/") {
         const journal = page.locator("#journal");
-        assert(await journal.evaluate(el => parseFloat(getComputedStyle(el).paddingTop) >= 56));
-        assert.equal(await journal.locator(".guides a:visible").count(), 6);
-        assert(await journal.locator(".guides a").evaluateAll(cards =>
-          cards.every(card => card.innerText.trim().length > card.querySelector("strong").innerText.length),
-        ));
-        assert.equal(await page.locator("#journal .tag").getAttribute("href"), "/journal/");
-        await shot("cover");
-        await page.evaluate(() =>
-          Promise.all(
-            Array.from(document.querySelectorAll("main a img"), (img) => {
-              img.loading = "eager";
-              return img.decode();
-            }),
+        assert.equal(await journal.locator("a, button").count(), 0);
+        const guides = journal.locator(".guide");
+        assert.equal(await guides.count(), 6);
+        assert(
+          await guides.evaluateAll((cards) =>
+            cards.every(
+              (card) =>
+                card.innerText.trim().length >
+                card.querySelector("strong").innerText.length,
+            ),
           ),
         );
+        await page.getByRole("button", { name: "Pause slideshow" }).click();
+        await shot("cover");
         await page.screenshot({
           fullPage: true,
           path: "/tmp/long" + width + ".png",
@@ -79,18 +78,26 @@ try {
             .locator("#open")
             .evaluate((b) => b === document.activeElement),
         );
-        for (const name of ["second", "third"]) {
+        for (const [name, title] of [
+          ["second", "The art of"],
+          ["third", "A closer look"],
+        ]) {
           await page.click('[aria-label="Next slide"]');
-          await page.waitForTimeout(570);
+          await page.locator("h1 span").filter({ hasText: title }).waitFor();
           await shot(name);
         }
       }
       if (path === "/contact/") {
         await shot("contact");
-        await page.fill("input", "Friday");
-        await page.click("form button");
+        await page.check('input[value="Hair restoration"]');
+        const day = new Date(Date.now() + 2 * 86400000);
+        await page.fill("#when", day.toISOString().slice(0, 10));
+        await page.check('input[name="slot"][value="4"]');
+        await page.click('form button[type="submit"]');
         assert(
-          (await page.getAttribute("#draft a", "href")).includes("Friday"),
+          decodeURIComponent(
+            await page.getAttribute("#draft a", "href"),
+          ).includes("4 PM (Pakistan time)"),
         );
       }
       if (path === "/gallery/") {

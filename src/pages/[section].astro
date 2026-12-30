@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import team from "../assets/1579684385127-1ef15d508118.webp";
+import Specialists from "../components/Specialists.astro";
 import ClinicalPhotos from "../components/ClinicalPhotos.astro";
 import surgery from "../assets/pexels/21810006.webp";
 import facial from "../assets/pexels/4586713.webp";
@@ -12,6 +12,9 @@ import Contact from "../components/Contact.astro";
 import Founder from "../components/Founder.astro";
 import Gallery from "../components/Gallery.astro";
 import Questions from "../components/Questions.astro";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Mail from "@lucide/astro/icons/mail";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import Arrow from "@lucide/astro/icons/arrow-up-right";
 import {
   articles,
@@ -19,7 +22,6 @@ import {
   type Section,
   contact,
   treatments,
-  profiles,
   stories,
 } from "../content";
 export function getStaticPaths() {
@@ -93,23 +95,21 @@ const image =
             </p>
           )}
           {key === "contact" && (
-            <aside>
-              <h2>Contact details</h2>
-              {(!contact.number ||
-                !import.meta.env.PUBLIC_ADDRESS ||
-                !import.meta.env.PUBLIC_EMAIL) && (
-                <p>
-                  Preview only · Sample details. Please wait for verified
-                  contact information before booking or visiting.
-                </p>
-              )}
-              <address class="not-italic leading-8">
-                {contact.address}
-                <br />
-                {contact.email}
-                <br />
-                {contact.number || "+1 202 555 0142"}
+            <aside aria-label="Contact details">
+              <address>
+                <div><span><MapPin size={19} aria-hidden="true" /></span>
+                  <div><strong>Location</strong>{contact.address}</div>
+                </div>
+                <div><span><Mail size={19} aria-hidden="true" /></span>
+                  <div><strong>Email</strong><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
+                </div>
+                <div><span><WhatsAppIcon size={21} /></span>
+                  <div><strong>WhatsApp</strong><a href={`https://wa.me/${contact.number.replace(/\D/g, "")}`}>+{contact.number.replace(/^\+/, "")}</a></div>
+                </div>
               </address>
+              {(!import.meta.env.PUBLIC_WHATSAPP || !import.meta.env.PUBLIC_ADDRESS || !import.meta.env.PUBLIC_EMAIL) && (
+                <small>Sample contact details. Please wait for verification before booking or visiting.</small>
+              )}
             </aside>
           )}
           {key !== "contact" && (
@@ -123,7 +123,7 @@ const image =
         ) : (
           <Image
             src={image}
-            widths={[520, 850, 1200]}
+            width={850} widths={[520, 850, 1200]}
             sizes="(max-width:800px) 92vw, 38vw"
             alt=""
             loading="eager"
@@ -137,7 +137,7 @@ const image =
     <section class="wrap split feature">
       <Image
         src={preparation}
-        width={850}
+        width={850} widths={[400, 560, 850, 1080]} sizes="(max-width:800px) 92vw, 29vw"
         alt="Gloved hands working with fine instruments"
       />
       <div>
@@ -159,7 +159,7 @@ const image =
     <section class="wrap split feature">
       <Image
         src={injection}
-        width={850}
+        width={850} widths={[400, 560, 850, 1080]} sizes="(max-width:800px) 92vw, 29vw"
         alt="Close-up of a clinician preparing a facial injection"
       />
       <div>
@@ -184,38 +184,7 @@ const image =
   {key === "about" && (
     <>
       <Founder />
-      <section class="wrap split" id="specialists">
-        <div>
-          <h2>Our specialists</h2>
-          <Image class="editorial" src={team} width={760} alt="" />
-        </div>
-        <div>
-          {profiles.length ? (
-            profiles.map((p) => (
-              <>
-                <h3>{p.name}</h3>
-                <p>{p.bio}</p>
-              </>
-            ))
-          ) : (
-            <>
-              <p>
-                Our doctors work with founder Gawhar Ali and the clinical team
-                at GENOME. Individual specialist profiles are awaiting
-                verification.
-              </p>
-              <p>
-                Before your visit, ask for the name and registration details of
-                the clinician you’ll meet and who will perform each part of your
-                procedure.
-              </p>
-            </>
-          )}
-          <a class="under" href="/contact/#faq">
-            Questions before your visit <Arrow size={17} />
-          </a>
-        </div>
-      </section>
+      <Specialists />
     </>
   )}
   {key === "gallery" && (
@@ -248,7 +217,7 @@ const image =
       <article class="wrap split" id={a.slug}>
         <div class="label">
           The GENOME journal
-          <Image class="editorial" src={a.image} width={760} alt="" />
+          <Image class="editorial" src={a.image} width={760} widths={[400, 560, 760, 1080]} sizes="(max-width:800px) 92vw, 29vw" alt="" />
         </div>
         <div>
           <h2>{a.title}</h2>

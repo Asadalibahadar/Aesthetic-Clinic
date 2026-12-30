@@ -28,11 +28,12 @@ import Down from "@lucide/astro/icons/arrow-down";
         <Image
           src={image}
           alt=""
-          widths={[640, 960, 1400, 1700]}
-          sizes="(max-width: 760px) 100vw, 70vw"
-          loading="eager"
+          width={960}
+          widths={[640, 960, 1200, 1400, 1700]}
+          sizes="(max-width: 800px) 100vw, (max-width: 1150px) 80vw, 70vw"
+          loading={i ? "lazy" : "eager"}
           fetchpriority={i ? "low" : "high"}
-          quality={86}
+          quality={82}
         />
       </div>
     ))}
@@ -85,7 +86,6 @@ import Down from "@lucide/astro/icons/arrow-down";
   <Questions />
   <ConsultationCTA />
   <script>
-    import { gsap } from "gsap";
     const slides = [
       ["Your hair,", "your identity.", "Hair Restoration", "/hair/"],
       ["The art of", "natural beauty.", "Explore Treatments", "#treatments"],
@@ -95,6 +95,38 @@ import Down from "@lucide/astro/icons/arrow-down";
     const photos = document.querySelectorAll<HTMLElement>(".photo");
     const link = document.querySelector<HTMLAnchorElement>("#explore")!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    // Prepare only offscreen titles to avoid hiding text already in view.
+    if (!motion.matches && "IntersectionObserver" in window) {
+      const titles = document.querySelectorAll("main h2:not(#journal-title)");
+      const reveal = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.remove("awaiting-title");
+          reveal.unobserve(entry.target);
+        }
+      });
+      for (const title of titles) {
+        if (title.getBoundingClientRect().top < window.innerHeight) continue;
+        title.classList.add("write-title", "awaiting-title");
+        title.addEventListener(
+          "animationend",
+          () => title.classList.remove("write-title"),
+          { once: true },
+        );
+        reveal.observe(title);
+      }
+      motion.addEventListener(
+        "change",
+        () => {
+          reveal.disconnect();
+          titles.forEach((title) =>
+            title.classList.remove("write-title", "awaiting-title"),
+          );
+        },
+        { once: true },
+      );
+    }
+
     const toggle = document.querySelector<HTMLButtonElement>(".count")!;
     const heading = document.querySelector("h1")!;
     const progress = document
@@ -116,13 +148,42 @@ import Down from "@lucide/astro/icons/arrow-down";
       if (paused || document.hidden || !visible) progress.pause();
       else progress.play();
     }
-    function advance(step: number) {
+    let transition = 0;
+    async function advance(step: number) {
+      const request = ++transition;
       active = (active + step + slides.length) % slides.length;
       progress.currentTime = 0;
       sync();
       const [line, accent, label, url] = slides[active];
       // Stack in DOM order. Fade higher layers away to reveal an earlier slide.
       const next = photos[active];
+      // Keep the current photo visible while the next one downloads.
+      const image = next.querySelector("img")!;
+      image.loading = "eager";
+      const [animations] = await Promise.all([
+        import("gsap").catch(() => null),
+        image.decode().catch(() => null),
+      ]);
+      if (request !== transition || !image.naturalWidth) return;
+      showPhoto(next, animations?.gsap);
+      const first = document.createElement("span");
+      const second = document.createElement("em");
+      first.textContent = line;
+      second.textContent = accent;
+      heading.replaceChildren(first, document.createElement("br"), second);
+      link.textContent = label;
+      link.href = url;
+    }
+
+    function showPhoto(next: HTMLElement, gsap?: typeof import("gsap").gsap) {
+      if (!gsap || motion.matches) {
+        gsap?.killTweensOf(photos);
+        photos.forEach((photo) => {
+          photo.hidden = photo !== next;
+          photo.style.opacity = "";
+        });
+        return;
+      }
       const visibleLayers = Array.from(photos).filter(
         (photo) => !photo.hidden || photo === next,
       );
@@ -131,21 +192,13 @@ import Down from "@lucide/astro/icons/arrow-down";
       next.hidden = false;
       gsap.to(visibleLayers, {
         opacity: (i: number) => (i <= visibleLayers.indexOf(next) ? 1 : 0),
-        duration: motion.matches ? 0 : 1.2,
+        duration: 1.2,
         ease: "sine.inOut",
         overwrite: true,
         onComplete: () => {
-          if (next !== photos[active]) return;
           photos.forEach((photo) => (photo.hidden = photo !== next));
         },
       });
-      document.querySelector("h1 span")!.textContent = line;
-      document.querySelector("h1 em")!.textContent = accent;
-      link.textContent = label;
-      link.href = url;
-      if (!motion.matches) {
-        document.querySelector("h1")!.dispatchEvent(new Event("rewrite"));
-      }
     }
     progress.onfinish = () => advance(1);
     toggle.addEventListener("click", () => {

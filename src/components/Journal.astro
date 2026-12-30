@@ -24,7 +24,7 @@ const guides = [
   <div class="guides">
     <div class="portrait">
       <Image src={hairline} alt="A view from above showing thinning along the hairline"
-        widths={[400, 720, 1080]} sizes="(max-width: 920px) 460px, 44vw" loading="lazy" />
+        width={720} widths={[400, 720, 1080]} sizes="(max-width: 920px) 340px, min(44vw, 620px)" quality={84} loading="lazy" />
     </div>
     {guides.map(({icon: Icon, title, text}) => (
       <div class="guide">
@@ -39,7 +39,6 @@ const guides = [
   #journal {
     background: #f2eee7;
     text-align: center;
-    padding-inline: 5vw;
     padding-block: clamp(16px, 4svh, 56px);
   }
   em { color: var(--gold); }
@@ -52,8 +51,6 @@ const guides = [
     grid-auto-flow: column;
     align-items: center;
     gap: 12px 2vw;
-    max-width: min(1160px, 740px + 43svh);
-    margin-inline: auto;
   }
   .portrait {
     position: relative;

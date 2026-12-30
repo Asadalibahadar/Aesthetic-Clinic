@@ -44,9 +44,10 @@ const views = [
         <Image
           src={src}
           alt={alt}
-          widths={[400, 720, 1080]}
-          sizes="(max-width:767px) 90vw, 28vw"
-          quality={88}
+          width={720}
+          widths={[400, 540, 720, 1080]}
+          sizes="(max-width:767px) calc(100vw - 44px), (min-width:1024px) calc((100vw - 288px) / 3), 30vw"
+          quality={84}
           loading={page ? "eager" : "lazy"}
         />
         <figcaption>{caption}</figcaption>
@@ -63,6 +64,7 @@ const views = [
   .clinical {
     background: var(--ink);
     color: var(--paper);
+    padding-block: clamp(48px, 5vw, 96px);
   }
   .label {
     color: #dfbc9e;
@@ -70,9 +72,6 @@ const views = [
   }
   h1 {
     font-size: clamp(42px, 5.8vw, 95px);
-  }
-  .clinical {
-    padding-block: clamp(48px, 5vw, 96px);
   }
   img {
     width: 100%;

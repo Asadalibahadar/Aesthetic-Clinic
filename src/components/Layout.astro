@@ -3,6 +3,7 @@ import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "@fontsource-variable/manrope";
 import "../style.css";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
 import Arrow from "@lucide/astro/icons/arrow-up-right";
 import X from "@lucide/astro/icons/x";
 import { contact, pages, type Section } from "../content";
@@ -43,12 +44,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
         GENOME
       </a>
       <nav class="desktop flex items-center" aria-label="Primary">
-        {links
-          .slice(0, 4)
-
-          .map((k) => (
-            <a href={"/" + k + "/"}>{pages[k][0]}</a>
-          ))}
+        {links.slice(0, 4).map((k) => (
+          <a href={"/" + k + "/"}>{pages[k][0]}</a>
+        ))}
         <a href="/journal/">Journal</a>
       </nav>
       <div class="flex items-center gap-6">
@@ -85,14 +83,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
       aria-label="Chat with GENOME on WhatsApp"
       title="Chat on WhatsApp"
     >
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <path fill="none" stroke="currentColor" stroke-width="2.2"
-          d="M5.2 22.3a12.6 12.6 0 1 1 4.6 4.6L3 29Z" />
-        <path fill="currentColor"
-          d="M11 9c-.7 0-2 1.6-2 3.3 0 3.7 5.7 10 11 10.6 1.8.2 3.6-1.2 3.6-3.2 0-.4-.3-.6-.7-.8l-3.1-1.5c-.5-.2-.8-.2-1.1.3l-1.2 1.5c-.2.3-.5.3-.9.1a11 11 0 0 1-4-3.7c-.2-.3-.2-.6.1-.9l1-1.3c.2-.3.2-.6 0-1L12.5 9.6c-.2-.5-.5-.6-1.5-.6Z" />
-      </svg>
+      <WhatsAppIcon />
     </a>
     <footer>
+      <svg class="imprint" viewBox="0 0 1000 166" aria-hidden="true">
+        <text x="10" y="145" textLength="980" lengthAdjust="spacingAndGlyphs">
+          GENOME
+        </text>
+      </svg>
       <div class="flex justify-between gap-8 flex-wrap items-start">
         <div>
           <a class="logo" href="/">
@@ -101,140 +99,38 @@ const url = new URL(Astro.url.pathname, Astro.site);
           </a>
           <p class="mt-4 text-sm">Center for Aesthetics & Hair Restoration</p>
         </div>
-        <nav
-          aria-label="Footer"
-          class="grid grid-cols-2 gap-x-10 gap-y-4 text-sm"
-        >
-          {links.map((k) => (
-            <a href={"/" + k + "/"}>{pages[k][0]}</a>
-          ))}
-          <a href="/journal/">Journal</a>
+        <nav aria-label="Footer" class="footer-links">
+          <div>
+            <a href="/about/">About GENOME</a>
+            <a href="/gallery/">Before &amp; After</a>
+            <a href="/journal/">Journal</a>
+          </div>
+          <div>
+            <a href="/aesthetics/">Aesthetics</a>
+            <a href="/hair/">Hair Restoration</a>
+          </div>
+          <div>
+            <a href="/contact/">Contact</a>
+            <a href="/contact/#faq">FAQs</a>
+            <a href="/contact/#consultation">Book a consultation</a>
+          </div>
         </nav>
       </div>
       <div class="fine">
-        © {new Date().getFullYear()} GENOME · Stock photography illustrates
-        treatments and clinical settings. Treatment guides are for discussion
-        with a qualified clinician.
+        <span>© {new Date().getFullYear()} GENOME</span>{" "}
+        <span>
+          Stock photography illustrates treatments and clinical settings.
+          Treatment guides are for discussion with a qualified clinician.
+        </span>
       </div>
     </footer>
     <script>
-      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-      if ("IntersectionObserver" in window && motion.matches) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.intersectionRatio < 0.3) continue;
-              observer.unobserve(entry.target);
-              revealHeading(entry.target, entry.boundingClientRect);
-            }
-          },
-          { threshold: 0.3 },
-        );
-        document
-          .querySelectorAll("main h1, main h2:not(#journal-title), main h3")
-          .forEach((heading) => {
-            heading.classList.add("heading-pending");
-            observer.observe(heading);
-            heading.addEventListener("rewrite", () => revealHeading(heading));
-          });
-        motion.addEventListener(
-          "change",
-          () => {
-            observer.disconnect();
-            document
-              .querySelectorAll(".heading-pending")
-              .forEach((h) => h.classList.remove("heading-pending"));
-            document
-              .getAnimations()
-              .filter((a) => a.id === "heading-write")
-              .forEach((a) => a.cancel());
-          },
-          { once: true },
-        );
-      }
-
-      function revealHeading(heading: Element, bounds?: DOMRectReadOnly) {
-        heading.classList.remove("heading-pending");
-        if (!motion.matches) return;
-        heading
-          .getAnimations()
-          .filter((a) => a.id === "heading-write")
-          .forEach((a) => a.cancel());
-        // Measure rendered text so wrapping, kerning and screen-reader text stay intact.
-        const box = bounds ?? heading.getBoundingClientRect();
-        const lines: { top: number; left: number; right: number }[] = [];
-        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-        const range = document.createRange();
-        while (walker.nextNode()) {
-          if (!walker.currentNode.textContent?.trim()) continue;
-          range.selectNodeContents(walker.currentNode);
-          for (const rect of range.getClientRects()) {
-            if (!rect.width) continue;
-            const top = rect.top - box.top;
-            const line = lines.at(-1);
-            if (line && Math.abs(line.top - top) < rect.height / 2) {
-              line.right = Math.max(line.right, rect.right - box.left);
-            } else {
-              lines.push({
-                top,
-                left: rect.left - box.left,
-                right: rect.right - box.left,
-              });
-            }
-          }
-        }
-        if (!lines.length) return;
-        const frames = lines.flatMap((line, i) => {
-          const y = i ? (i * box.height) / lines.length : -box.height;
-          const bottom =
-            i + 1 === lines.length
-              ? box.height * 2
-              : ((i + 1) * box.height) / lines.length;
-          return [line.left - 12, line.right + 16].map((x, j) => ({
-            offset: (i + j) / lines.length,
-            clipPath: `polygon(-20% -100%,120% -100%,120% ${y}px,${x}px ${y}px,${x}px ${bottom}px,-20% ${bottom}px)`,
-          }));
-        });
-        const duration = 1200;
-        const animation = heading.animate(frames, {
-          id: "heading-write",
-          duration,
-          easing: "ease-in-out",
-        });
-        // The cover and slide changes run independently of scrolling.
-        if (!bounds || heading.matches("h1")) return;
-
-        const startY = window.scrollY;
-        const distance = window.innerHeight * 0.3;
-        const initial = Math.max(
-          0,
-          (window.innerHeight - box.top - box.height * 0.3) / distance,
-        );
-        if (initial >= 1) {
-          animation.finish();
-          return;
-        }
-        // Let the animation clock finish the text at rest. Accelerate smoothly
-        // when the reader scrolls ahead, without replaying on reverse scroll.
-        let furthest = initial;
-        let previous = performance.now();
-        function followScroll(now: number) {
-          if (animation.playState !== "running") return;
-          const elapsed = Math.max(0, now - previous);
-          previous = now;
-          furthest = Math.min(
-            1,
-            Math.max(furthest, initial + (scrollY - startY) / distance),
-          );
-          const progress = Number(animation.currentTime) / duration;
-          const targetRate = 1 + Math.max(0, furthest - progress) * 5;
-          const rate = animation.playbackRate;
-          const next =
-            rate + (targetRate - rate) * (1 - Math.exp(-elapsed / 100));
-          if (Math.abs(next - rate) > 0.01) animation.updatePlaybackRate(next);
-          requestAnimationFrame(followScroll);
-        }
-        requestAnimationFrame(followScroll);
+      const siteHeader = document.querySelector("header");
+      if (siteHeader) {
+        const updateHeader = () =>
+          siteHeader.classList.toggle("scrolled", window.scrollY > 0);
+        updateHeader();
+        window.addEventListener("scroll", updateHeader, { passive: true });
       }
       const menu = document.querySelector("dialog")!;
       document

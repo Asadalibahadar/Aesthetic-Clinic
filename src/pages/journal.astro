@@ -18,7 +18,7 @@ const actions: Record<string, string> = {
   </div>
   {articles.map(a => (
     <article class="wrap split" id={a.slug}>
-      <Image class="editorial" src={a.image} width={760} alt="" />
+      <Image class="editorial" src={a.image} width={760} widths={[400, 560, 760, 1080]} sizes="(max-width:800px) 92vw, 29vw" alt="" />
       <div>
         <h2>{a.title}</h2>
         {a.paragraphs.map(text => <p>{text}</p>)}

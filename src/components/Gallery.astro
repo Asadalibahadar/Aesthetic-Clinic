@@ -9,15 +9,19 @@ import Move from "@lucide/astro/icons/move-horizontal";
   <div class="compare" style="--cut:50%">
     <Image
       src={grafts}
-      width={960}
-      quality={90}
+      width={720}
+      widths={[400, 540, 720, 1080]}
+      sizes="(max-width:800px) calc(100vw - 44px), (min-width:1024px) calc(40vw - 96px), 36vw"
+      quality={84}
       alt="Frontal hairline after graft placement"
     />
     <Image
       class="overlay"
       src={hairline}
-      width={960}
-      quality={90}
+      width={720}
+      widths={[400, 540, 720, 1080]}
+      sizes="(max-width:800px) calc(100vw - 44px), (min-width:1024px) calc(40vw - 96px), 36vw"
+      quality={84}
       alt="Frontal hairline before treatment"
     />
     <span>Before</span>
