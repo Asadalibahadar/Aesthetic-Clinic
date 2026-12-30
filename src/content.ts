@@ -142,6 +142,10 @@ export const questions = [
     "Ask for the practitioner’s full name, professional registration and experience with the procedure. Confirm who will handle each part of your care.",
   ],
   [
+    "Can I request a specific appointment time?",
+    "Enter your preferred day and time on the consultation form. For example, you can ask for a Tuesday afternoon.",
+  ],
+  [
     "Is my appointment confirmed when I send a message?",
     "A message is a request. Wait for a reply confirming the date, time and location before you travel.",
   ],

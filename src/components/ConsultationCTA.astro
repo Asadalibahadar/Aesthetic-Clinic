@@ -1,0 +1,67 @@
+---
+import Arrow from "@lucide/astro/icons/arrow-up-right";
+
+---
+
+<section id="consultation-cta" aria-labelledby="cta-title">
+  <div class="frame">
+    <img src="/helix.svg" alt="" width="1200" height="270" loading="lazy" />
+    <div class="copy">
+      <h2 id="cta-title">Let’s talk about<br />your <em>skin and hair.</em></h2>
+      <div class="action">
+        <p>Tell us what you’d like to discuss and suggest a time that works for you.</p>
+        <a class="btn" href="/contact/#consultation">Book a Consultation <Arrow size={18} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #consultation-cta {
+    background: #fffefa;
+    border-block: 1px dashed var(--line);
+    padding-inline: 5vw;
+  }
+  .frame {
+    position: relative;
+    border-inline: 1px solid var(--line);
+    padding: clamp(30px, 3.5vw, 64px) 5vw clamp(36px, 4.5vw, 80px);
+    max-width: 1620px;
+    margin: auto;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: clamp(10px, 1.6vw, 28px);
+    --mark: linear-gradient(#bda58b 0 0);
+    background:
+      var(--mark) top left, var(--mark) top right,
+      var(--mark) bottom left, var(--mark) bottom right,
+      var(--mark) top left, var(--mark) top right,
+      var(--mark) bottom left, var(--mark) bottom right;
+    background-size: 20px 1px, 20px 1px, 20px 1px, 20px 1px,
+                     1px 20px, 1px 20px, 1px 20px, 1px 20px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .frame > img { width: 70%; height: auto; margin-inline: auto; }
+  .copy {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: clamp(24px, 3.5vw, 64px);
+  }
+  h2 { font-size: clamp(42px, 5vw, 88px); }
+  em { color: var(--gold); }
+  .action { text-align: right; margin-top: min(5vw, 88px); }
+  p { margin: 0 0 22px auto; max-width: 34ch; line-height: 1.55; color: #635b53; }
+  .btn { border-radius: 4px; }
+  @media (max-width: 800px) {
+    .frame > img { width: 80%; }
+    .copy { flex-direction: column; gap: 22px; }
+    .action { margin-top: 0; text-align: left; }
+    p { margin-left: 0; font-size: 16px; }
+    h2 { font-size: clamp(32px, 9vw, 56px); }
+    .frame { padding-inline: 7vw; }
+  }
+</style>

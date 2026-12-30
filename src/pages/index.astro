@@ -4,7 +4,7 @@ import Layout from "../components/Layout.astro";
 import Journal from "../components/Journal.astro";
 import ClinicalPhotos from "../components/ClinicalPhotos.astro";
 import Assessment from "../components/Assessment.astro";
-import questionsImage from "../assets/1576091160399-112ba8d25d1d.webp";
+import ConsultationCTA from "../components/ConsultationCTA.astro";
 import Questions from "../components/Questions.astro";
 import { Image } from "astro:assets";
 import facial from "../assets/pexels/29648624.webp";
@@ -82,24 +82,8 @@ import Down from "@lucide/astro/icons/arrow-down";
   <Assessment />
   <Focus />
   <Journal />
-  <section class="wrap split">
-    <div>
-      <h2>FAQs</h2>
-      <Image class="editorial" src={questionsImage} width={720} alt="" />
-    </div>
-    <div>
-      <Questions limit={3} />
-      <a href="/contact/#faq" class="under">
-        All questions <Arrow size={17} />
-      </a>
-    </div>
-  </section>
-  <section class="wrap closing">
-    <h2>Start with a conversation.</h2>
-    <a class="btn" href="/contact/">
-      Book a Consultation <Arrow size={18} />
-    </a>
-  </section>
+  <Questions />
+  <ConsultationCTA />
   <script>
     import { gsap } from "gsap";
     const slides = [

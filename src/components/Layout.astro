@@ -131,7 +131,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
           { threshold: 0.3 },
         );
         document
-          .querySelectorAll("main h1, main h2, main h3")
+          .querySelectorAll("main h1, main h2:not(#journal-title), main h3")
           .forEach((heading) => {
             heading.classList.add("heading-pending");
             observer.observe(heading);

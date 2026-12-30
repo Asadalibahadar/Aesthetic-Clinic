@@ -9,17 +9,16 @@ import Compare from "@lucide/astro/icons/columns-2";
 import hairline from "../assets/clinical/hairline.webp";
 
 const guides = [
-  { icon: Notebook, title: "Your first visit", text: "Three things to jot down before your consultation.", href: "/journal/#first-visit" },
-  { icon: Camera, title: "Reading portraits", text: "See how light and camera angles change a photo.", href: "/journal/#reading-portraits" },
-  { icon: Pencil, title: "Your hairline", text: "Describe the details you’d like to keep.", href: "/journal/#hairline" },
-  { icon: Search, title: "Hair loss assessment", text: "Trace when and where you first noticed thinning.", href: "/hair/#hair-loss-assessment" },
-  { icon: Scissors, title: "Transplant planning", text: "Questions to ask about grafts and donor areas.", href: "/hair/#hair-transplant" },
-  { icon: Compare, title: "Before and after", text: "Compare the hairline before and after graft placement.", href: "/gallery/#compare" },
+  { icon: Notebook, title: "Your first visit", text: "Three things to jot down before your consultation." },
+  { icon: Camera, title: "Reading portraits", text: "See how light and camera angles change a photo." },
+  { icon: Pencil, title: "Your hairline", text: "Describe the details you’d like to keep." },
+  { icon: Search, title: "Hair loss assessment", text: "Trace when and where you first noticed thinning." },
+  { icon: Scissors, title: "Transplant planning", text: "Questions to ask about grafts and donor areas." },
+  { icon: Compare, title: "Before and after", text: "Compare the hairline before and after graft placement." },
 ];
 ---
 
 <section class="wrap" id="journal" aria-labelledby="journal-title">
-  <a class="tag" href="/journal/">Read the journal ↗</a>
   <h2 id="journal-title">The <em>journal</em></h2>
   <p>Explore hair restoration through clinical photos, personal observations and questions for your first visit.</p>
   <div class="guides">
@@ -27,11 +26,11 @@ const guides = [
       <Image src={hairline} alt="A view from above showing thinning along the hairline"
         widths={[400, 720, 1080]} sizes="(max-width: 920px) 460px, 44vw" loading="lazy" />
     </div>
-    {guides.map(({icon: Icon, title, text, href}) => (
-      <a href={href}>
-        <span class="symbol"><Icon size={24} aria-hidden="true" /></span>
+    {guides.map(({icon: Icon, title, text}) => (
+      <div class="guide">
+        <span class="symbol"><Icon size={19} aria-hidden="true" /></span>
         <span><strong>{title}</strong>{text}</span>
-      </a>
+      </div>
     ))}
   </div>
 </section>
@@ -41,28 +40,19 @@ const guides = [
     background: #f2eee7;
     text-align: center;
     padding-inline: 5vw;
-    padding-block: clamp(56px, 6vw, 112px);
+    padding-block: clamp(16px, 4svh, 56px);
   }
-  .tag {
-    display: inline-block;
-    border-radius: 30px;
-    border: 1px solid #79583e55;
-    background: #ebe0d3;
-    padding: 8px 20px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  em, .tag { color: var(--gold); }
-  h2 { margin-top: 18px; }
-  p { margin: 16px auto clamp(36px, 4vw, 76px); max-width: 51ch; text-wrap: balance; }
+  em { color: var(--gold); }
+  h2 { margin-top: 10px; font-size: clamp(38px, 7svh, 72px); }
+  p { margin: 8px auto clamp(18px, 3svh, 36px); font-size: 16px; line-height: 1.45; max-width: 51ch; text-wrap: balance; }
   .guides {
     display: grid;
-    grid-template-columns: 1fr .96fr 1fr;
+    grid-template-columns: 1fr min(29vw, 43svh, 410px) 1fr;
     grid-template-rows: repeat(3, 1fr);
     grid-auto-flow: column;
     align-items: center;
-    gap: 18px 2vw;
-    max-width: 1660px;
+    gap: 12px 2vw;
+    max-width: min(1160px, 740px + 43svh);
     margin-inline: auto;
   }
   .portrait {
@@ -83,47 +73,62 @@ const guides = [
     top: -23%;
     mix-blend-mode: multiply;
   }
-  .guides a {
+  .guide {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 1.45vw, 28px);
+    gap: 14px;
     text-align: left;
     background: #fffefa;
     border: 1px solid var(--line);
     border-radius: 100px;
-    padding: 18px 7% 18px 5%;
-    min-height: clamp(120px, 9vw, 158px);
-    font-size: clamp(14px, 1vw, 18px);
-    line-height: 1.5;
+    padding: 10px 6% 10px 5%;
+    min-height: clamp(82px, 11svh, 104px);
+    font-size: 13px;
+    line-height: 1.4;
     color: #5c554e;
   }
   strong {
     display: block;
     color: var(--ink);
-    font-size: clamp(17px, 1.3vw, 24px);
+    font-size: 16px;
     line-height: 1.25;
-    margin-bottom: 6px;
+    margin-bottom: 3px;
   }
   .symbol {
     display: grid;
     place-items: center;
     flex: none;
-    width: clamp(46px, 4.6vw, 78px);
+    width: 38px;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--gold);
     color: white;
     box-shadow: 0 0 0 5px #f2e9de;
   }
-  .guides a:is(:hover, :focus-visible) { border-color: var(--gold); background: #fff9f0; }
   @media (max-width: 920px) {
     .guides { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-flow: row; }
-    .portrait { grid-area: auto / 1 / auto / -1; width: min(62vw, 300px); margin: 0 auto 20px; }
-    .guides a { height: 100%; }
+    .portrait { grid-area: auto / 1 / auto / -1; width: min(22svh, 220px); margin: 0 auto 6px; }
+    .guide { height: 100%; }
+  }
+  @media (max-width: 920px) and (max-height: 760px) {
+    .portrait { display: none; }
   }
   @media (max-width: 680px) {
-    .guides { grid-template-columns: 1fr; gap: 14px; }
-    .guides a { min-height: 108px; padding: 16px 24px 16px 18px; border-radius: 52px; }
-    p { font-size: 16px; }
+    #journal { padding-block: 16px; }
+    h2 { font-size: 38px; }
+    p { font-size: 14px; margin-bottom: 14px; }
+    .guides { grid-template-columns: 1fr; gap: 6px; }
+    .portrait { display: none; }
+    .guide { min-height: 64px; padding: 6px 18px; line-height: 1.3; }
+    strong { font-size: 15px; margin-bottom: 1px; }
+    .symbol { width: 32px; }
+  }
+  @media (max-width: 680px) and (max-height: 650px) {
+    p { display: none; }
+    h2 { margin: 4px auto 8px; font-size: 32px; }
+    .guide { padding-block: 4px; }
+  }
+  @media (max-width: 680px) and (min-height: 820px) {
+    .portrait { display: block; width: min(14svh, 150px); }
   }
 </style>

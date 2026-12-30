@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import team from "../assets/1579684385127-1ef15d508118.webp";
-import notes from "../assets/1576091160550-2173dba999ef.webp";
 import ClinicalPhotos from "../components/ClinicalPhotos.astro";
 import surgery from "../assets/pexels/21810006.webp";
 import facial from "../assets/pexels/4586713.webp";
@@ -241,15 +240,7 @@ const image =
     </section>
   )}
   {key === "contact" && (
-    <section class="wrap split feature" id="faq">
-      <div>
-        <h2>FAQs</h2>
-        <Image class="editorial" src={notes} width={760} alt="" />
-      </div>
-      <div>
-        <Questions />
-      </div>
-    </section>
+    <Questions />
   )}
   {articles
     .filter((a) => a.group === key)
